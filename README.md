@@ -1,107 +1,108 @@
-# AnomalyRadar
+# Anomaly Radar
+
 AnomalyRadar 📡
 
-Lovec na naravne anomalije in skrivnostne pojave – mobilna aplikacija, razvita v ogrodju React Native (Expo, TypeScript). Aplikacija združuje spremljanje resničnih globalnih naravnih dogodkov v realnem času iz dveh zunanjih javnih API-jev, relacijsko lokalno bazo podatkov SQLite s predpomnjenjem ter strojne senzorje mobilne naprave za terensko dokumentiranje opažanj.
+Natural Anomaly & Mystery Tracker – a mobile application built with React Native (Expo, TypeScript). The app combines real-time global natural event tracking from two public external APIs, a relational SQLite local database with caching, and device hardware sensors for field observation logging.
 
-Ključne funkcionalnosti
+Key Features
 
-Radar globalnih anomalij: Prikaz aktivnih naravnih pojavov (vulkanski izbruhi, ekstremne nevihte, požari, premiki morskega ledu ipd.) prek NASA EONET API v3 z iskanjem v realnem času, filtri po kategorijah in osveževanjem seznama (Pull-to-Refresh).
+Global Anomaly Radar: Displays active natural phenomena (volcanic eruptions, severe storms, wildfires, sea/lake ice anomalies, etc.) via the NASA EONET API v3 with real-time search, category filtering, and pull-to-refresh (RefreshControl).
 
-Podrobnosti in okoljski podatki: Izračun zračne razdalje (Haversinova formula) od trenutne GPS-lokacije uporabnika do pojava ter pridobivanje lokalnih vremenskih/okoljskih razmer na koordinatah dogodka prek drugega zunanjega vira (Open-Meteo API).
+Event Details & Environmental Context: Calculates straight-line distance (Haversine formula) from the user's current GPS coordinates to the event and fetches local weather/environmental conditions at the event coordinates from a second public source (Open-Meteo API).
 
-Terenski dnevnik s senzorji: Ustvarjanje lastnih zapisov opažanj z zajemom fotografije prek kamere ali galerije (expo-image-picker), samodejnim branjem GPS-koordinat (expo-location) in haptičnim odzivom (expo-haptics).
+Field Journal with Sensors: Enables creating personal observation entries with photo capture via camera or gallery (expo-image-picker), automatic GPS coordinate lookup (expo-location), and tactile feedback (expo-haptics).
 
-Lokalna relacijska baza (SQLite) in delo brez interneta: Vsi predpomnjeni dogodki, zaznamki priljubljenih anomalij ter terenska opažanja se hranijo v treh povezanih tabelah (cached_events, bookmarks, field_reports) prek expo-sqlite, kar omogoča nemoteno delovanje tudi brez omrežne povezave.
+Local Relational Database (SQLite) & Offline Support: Stores cached events, bookmarked anomalies, and field reports in three linked tables (cached_events, bookmarks, field_reports) via expo-sqlite, ensuring smooth access even without an internet connection.
 
-Tehnološki sklad
+Tech Stack
 
-Ogrodje in jezik: React Native, Expo SDK, Expo Router, TypeScript
+Framework & Language: React Native, Expo SDK, Expo Router, TypeScript
 
-Lokalna baza podatkov: expo-sqlite (3 relacijsko povezane tabele s tujimi ključi)
+Local Database: expo-sqlite (3 relationally linked tables with foreign keys)
 
-Zunanji javni API-ji:
+Public External APIs:
 
-NASA EONET API v3 (globalni naravni dogodki)
+NASA EONET API v3 (global natural events)
 
-Open-Meteo API (lokalne vremenske in okoljske razmere)
+Open-Meteo API (local weather and environmental data)
 
-Strojni senzorji: expo-location, expo-image-picker, expo-haptics
+Device Sensors: expo-location, expo-image-picker, expo-haptics
 
-Testiranje in kakovost kode: Jest (jest, @types/jest), ESLint, Prettier, GitHub Actions CI
+Testing & Code Quality: Jest (jest, @types/jest), ESLint, Prettier, GitHub Actions CI
 
-Struktura projekta
+Project Structure
 
 anomaly-radar/
-├── ARCHITECTURE.md                 # Podrobna sistemska arhitektura, shema SQLite in tok podatkov
-├── README.md                       # Predstavitev projekta in navodila za zagon
+├── ARCHITECTURE.md                 # Detailed system architecture, SQLite schema, and data flow
+├── README.md                       # Project overview and setup instructions
 ├── .github/workflows/ci.yml        # GitHub Actions CI (typecheck, lint, prettier, jest)
 ├── app/
-│   ├── _layout.tsx                 # Korenska navigacija in inicializacija SQLite baze
+│   ├── _layout.tsx                 # Root navigation stack and SQLite initialization
 │   ├── (tabs)/
-│   │   ├── _layout.tsx             # Spodnja navigacijska vrstica (Radar, Prijavi, Dnevnik, Nastavitve)
-│   │   ├── index.tsx               # Glavni zaslon z iskalnikom, filtri in seznamom (FlatList)
-│   │   ├── report.tsx              # Obrazec za terensko prijavo (Kamera + GPS + Haptika)
-│   │   ├── journal.tsx             # Osebni dnevnik opažanj in shranjeni zaznamki (SQLite)
-│   │   └── settings.tsx            # Nastavitve haptike, dovoljenj in predpomnilnika
-│   └── anomaly/[id].tsx            # Dinamični zaslon podrobnosti posamezne anomalije
-├── components/                     # Ponovno uporabne UI komponente (AnomalyCard, CategoryFilter ...)
-├── database/                       # SQLite povezava in shema treh tabel (schema.ts, db.ts)
-├── services/                       # Komunikacija z zunanjima API-jema in izračun razdalje
-├── storage/                        # Repozitorij za delo s SQLite in predpomnjenjem (anomalyRepo.ts)
-├── types/                          # Strogi TypeScript vmesniki (anomaly.ts)
-└── __tests__/                      # Enotski in komponentni / E2E testi (Jest)
+│   │   ├── _layout.tsx             # Bottom tab bar (Radar, Report, Journal, Settings)
+│   │   ├── index.tsx               # Main screen with search, filters, and FlatList
+│   │   ├── report.tsx              # Field report form (Camera + GPS + Haptics)
+│   │   ├── journal.tsx             # Personal observation log and saved bookmarks (SQLite)
+│   │   └── settings.tsx            # Haptics toggle, sensor permissions, and cache controls
+│   └── anomaly/[id].tsx            # Dynamic detail screen for a selected anomaly
+├── components/                     # Reusable UI components (AnomalyCard, CategoryFilter, etc.)
+├── database/                       # SQLite connection and three-table schema (schema.ts, db.ts)
+├── services/                       # External API clients and distance calculation utilities
+├── storage/                        # SQLite repository and caching logic (anomalyRepo.ts)
+├── types/                          # Strict TypeScript interfaces (anomaly.ts)
+└── __tests__/                      # Unit and component / E2E tests (Jest)
 
 
-Namestitev in zagon
+Setup and Running
 
-1. Kloniranje repozitorija in namestitev odvisnosti
+1. Clone the Repository and Install Dependencies
 
-git clone https://github.com/UPORABNIK/anomaly-radar.git
+git clone https://github.com/YOUR_USERNAME/anomaly-radar.git
 cd anomaly-radar
 npm install
 
 
-2. Razvojni zagon (Expo Go)
+2. Development Run (Expo Go)
 
 npx expo start
 
 
-Skeniraj QR-kodo z aplikacijo Expo Go na napravi Android ali iOS oziroma zaženi simulator (a za Android, i za iOS).
+Scan the QR code with the Expo Go app on an Android or iOS device, or start an emulator/simulator (a for Android, i for iOS).
 
-3. Izdelava builda za ciljno napravo
+3. Build for Target Device
 
-Za končno namestitev na fizično napravo (izven razvojnega okolja Expo Go) uporabi EAS Build ali lokalni nativni build:
+For final testing and installation on a target device outside Expo Go, create a standalone build using EAS Build or a local native build:
 
 npx eas build --platform android --profile preview
 
 
-Testiranje in preverjanje kakovosti kode
+Testing and Code Quality Checks
 
-V projektu so nastavljeni avtomatizirani testi in orodja za enoten slog kode, ki se samodejno izvajajo tudi v GitHub Actions CI:
+Automated tests and code style checks are configured locally and run automatically in GitHub Actions CI:
 
-# Preverjanje TypeScript tipov
+# TypeScript type checking
 npx tsc --noEmit
 
-# Statična analiza kode (ESLint)
+# Static code analysis (ESLint)
 npx eslint .
 
-# Preverjanje oblikovanja kode (Prettier)
+# Code formatting check (Prettier)
 npx prettier --check .
 
-# Zagon enotskih in komponentnih testov (Jest)
+# Run unit and component / E2E tests (Jest)
 npm test
 
 
-Pravila dela z Gitom in GitHubom
+Git and GitHub Workflow
 
-Veje (Branches): Glavna veja main vedno vsebuje delujočo kodo. Razvoj novih funkcionalnosti poteka v ločenih vejah (npr. feat/sqlite-schema, feat/second-api, feat/jest-tests).
+Branches: Keep main in a working, verified state. Develop new features or fixes in dedicated branches (e.g., feat/sqlite-schema, feat/second-api, feat/jest-tests).
 
-Oblika commitov: Uporabljamo strukturirane zapise, npr.:
+Commit Format: Use clear, scoped commit messages, for example:
 
-feat(db): dodana SQLite shema s tremi povezanimi tabelami
+feat(db): add SQLite schema with three linked tables
 
-fix(api): dodan fallback na predpomnilnik ob napaki omrežja
+fix(api): add SQLite cache fallback on network error
 
-test: dodani Jest testi za filtriranje in Haversinov izračun
+test: add Jest tests for filtering and Haversine distance
 
-Pull Requesti: Združevanje v main poteka prek Pull Requesta po uspešno opravljenem CI preverjanju.
+Pull Requests: Merge feature branches into main via Pull Request once CI checks pass and ARCHITECTURE.md is updated if needed.
